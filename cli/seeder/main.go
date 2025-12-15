@@ -5,8 +5,8 @@ import (
 	"fmt"
 	"strings"
 
+	seeder "movies-api-go/cli/seeder/handlers/main_db/iam"
 	"movies-api-go/cli/seeder/helpers"
-	seeder "movies-api-go/cli/seeder/models/main_db/iam"
 	"movies-api-go/constants"
 	mainDb "movies-api-go/infrastructure/databases/main_db"
 )
