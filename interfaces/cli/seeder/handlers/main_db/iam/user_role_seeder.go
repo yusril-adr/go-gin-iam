@@ -26,7 +26,7 @@ type userRoleSeed struct {
 - Insert non existing data
 */
 func UserRoleSeeder() {
-	path := filepath.Join("seeders", "user_roles.json")
+	path := filepath.Join("seeders", "main_db", "user_roles.json")
 
 	file, err := os.ReadFile(path)
 	if err != nil {
@@ -46,6 +46,8 @@ func UserRoleSeeder() {
 	roleKeys := utils.Map(seeds, func(s userRoleSeed) string {
 		return s.RoleKey
 	})
+
+	mainDb.InitConnection()
 
 	// load users
 	var users []iam.User

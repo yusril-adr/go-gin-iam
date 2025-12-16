@@ -18,7 +18,7 @@ import (
 - Insert non existing data
 */
 func UserSeeder() {
-	path := filepath.Join("seeders", "users.json")
+	path := filepath.Join("seeders", "main_db", "users.json")
 
 	file, err := os.ReadFile(path)
 	if err != nil {
@@ -32,6 +32,7 @@ func UserSeeder() {
 
 	jsonUserEmail := utils.Map(users, func(user iam.User) string { return user.Email })
 
+	mainDb.InitConnection()
 	var existingUsers []iam.User
 	mainDb.Connection.Where("email In ?", jsonUserEmail).Find(&existingUsers)
 

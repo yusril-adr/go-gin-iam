@@ -17,7 +17,7 @@ import (
 - Insert non existing data
 */
 func PermissionSeeder() {
-	path := filepath.Join("seeders", "permissions.json")
+	path := filepath.Join("seeders", "main_db", "permissions.json")
 
 	file, err := os.ReadFile(path)
 	if err != nil {
@@ -30,6 +30,8 @@ func PermissionSeeder() {
 	}
 
 	jsonPermissionKey := utils.Map(permissions, func(permission iam.Permission) string { return permission.Key })
+
+	mainDb.InitConnection()
 
 	var existingPermissions []iam.Permission
 	mainDb.Connection.Where("key In ?", jsonPermissionKey).Find(&existingPermissions)

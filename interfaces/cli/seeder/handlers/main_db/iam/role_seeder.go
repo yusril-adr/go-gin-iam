@@ -17,7 +17,7 @@ import (
 - Insert non existing data
 */
 func RoleSeeder() {
-	path := filepath.Join("seeders", "roles.json")
+	path := filepath.Join("seeders", "main_db", "roles.json")
 
 	file, err := os.ReadFile(path)
 	if err != nil {
@@ -30,6 +30,8 @@ func RoleSeeder() {
 	}
 
 	jsonRoleKey := utils.Map(roles, func(role iam.Role) string { return role.Key })
+
+	mainDb.InitConnection()
 
 	var existingRoles []iam.Role
 	mainDb.Connection.Where("key In ?", jsonRoleKey).Find(&existingRoles)
