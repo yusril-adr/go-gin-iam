@@ -1,3 +1,9 @@
+air-init:
+	go tool air init
+
+air:
+	go tool air
+
 dev:
 	go run main.go
 

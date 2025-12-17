@@ -15,6 +15,13 @@ Table users {
   password varchar(255)
 }
 
+Table user_tokens {
+  id uuid [primary key]
+  user_id uuid [ref: > users.id]
+  token varchar(255)
+  expires_at timestamp
+}
+
 Table user_roles {
   id uuid [primary key]
   user_id uuid [ref: > users.id]

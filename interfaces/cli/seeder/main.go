@@ -44,7 +44,10 @@ func main() {
 
 		for _, s := range seeders {
 			if s.Name == module {
+				fmt.Println("==============")
 				fmt.Println("Running seeder:", s.Name)
+				fmt.Println("==============")
+
 				s.Run()
 				return
 			}

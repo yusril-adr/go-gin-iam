@@ -1,6 +1,9 @@
 package utils
 
-import "slices"
+import (
+	"slices"
+	"strings"
+)
 
 // Find is a generic helper function to find the first element in a slice
 // that satisfies a given predicate function.
@@ -28,4 +31,18 @@ func Filter[T any](arr []T, predicate func(T) bool) []T {
 	return slices.DeleteFunc(arr, func(item T) bool {
 		return !predicate(item)
 	})
+}
+
+func StringToSnakeCase(s string) string {
+	var result strings.Builder
+	result.Grow(len(s) + 5) // Approximate additional space for underscores
+
+	for i, r := range s {
+		if i > 0 && 'A' <= r && r <= 'Z' {
+			result.WriteRune('_')
+		}
+		result.WriteRune(r)
+	}
+
+	return strings.ToLower(result.String())
 }
