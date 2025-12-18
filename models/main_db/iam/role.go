@@ -10,5 +10,5 @@ type Role struct {
 	Key  string `gorm:"size:255;not null" json:"key"`
 
 	// Relations
-	Permissions []Permission `gorm:"many2many:role_permissions;foreignKey:ID;joinForeignKey:role_id;References:ID;joinReferences:role_id" json:"roles"`
+	Permissions []Permission `gorm:"many2many:role_permissions;foreignKey:ID;joinForeignKey:role_id;References:ID;joinReferences:role_id" json:"permissions,omitempty"`
 }

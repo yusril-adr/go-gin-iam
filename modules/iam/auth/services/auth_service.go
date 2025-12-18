@@ -14,7 +14,6 @@ import (
 	"movies-api-go/modules/iam/auth/dtos/results"
 	"movies-api-go/modules/iam/auth/messages"
 	authRepository "movies-api-go/modules/iam/auth/repositories"
-	roleResults "movies-api-go/modules/iam/role/dtos/results"
 	userResults "movies-api-go/modules/iam/user/dtos/results"
 	userRepository "movies-api-go/modules/iam/user/repositoires"
 )
@@ -82,7 +81,7 @@ func generateRefreshToken(user *iam.User) (string, time.Time) {
 		Token:     refreshToken,
 		ExpiresAt: refreshTokenExpiredAt,
 	}
-	authRepository.SaveUserToken(&refreshTokenModel)
+	authRepository.Create(&refreshTokenModel, nil)
 	return refreshToken, refreshTokenExpiredAt
 }
 
@@ -94,18 +93,9 @@ func Profile(accessToken string) *userResults.UserResult {
 		panic(errors.NotFound(messages.ErrUserTokenNotFoundOrDeleted))
 	}
 
-	return &userResults.UserResult{
-		Id:    user.Id,
-		Name:  user.Name,
-		Email: user.Email,
-		Roles: utils.Map(user.Roles, func(role iam.Role) *roleResults.RoleResult {
-			return &roleResults.RoleResult{
-				Id:   role.Id,
-				Name: role.Name,
-				Key:  role.Key,
-			}
-		}),
-	}
+	result := &userResults.UserResult{}
+	result.MapModel(*user)
+	return result
 }
 
 func parsingToken(token string, secret string) *types.TUserPayload {
@@ -139,7 +129,7 @@ func RenewToken(refreshToken string) *results.AuthTokenResult {
 	}
 }
 
-func Logout(refreshToken string) {
+func SignOut(refreshToken string) {
 	payload := parsingToken(refreshToken, config.JWT_REFRESH_TOKEN_SECRET)
 
 	userToken := authRepository.GetUserToken(payload.Id, refreshToken)
@@ -147,5 +137,5 @@ func Logout(refreshToken string) {
 		panic(errors.Unauthorized(messages.ErrTokenExpired))
 	}
 
-	authRepository.DeleteUserToken(payload.Id, refreshToken)
+	authRepository.DeleteByUserIdAndToken(payload.Id, refreshToken, nil)
 }

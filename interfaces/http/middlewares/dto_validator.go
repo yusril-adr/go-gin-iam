@@ -9,18 +9,21 @@ import (
 
 	"movies-api-go/constants"
 	"movies-api-go/infrastructure/errors"
+	"movies-api-go/infrastructure/types"
 	"movies-api-go/infrastructure/utils"
+	"movies-api-go/infrastructure/validators"
 )
 
 func ValidateDto[T any]() gin.HandlerFunc {
+	validators.InitCustomValidator()
+
 	return func(ctx *gin.Context) {
 		obj := new(T)
 
-		if err := ctx.ShouldBindJSON(obj); err != nil {
+		if err := ctx.ShouldBind(obj); err != nil {
 			// Should map to ValidationErrors
 			errs, isValid := err.(validator.ValidationErrors)
 			if isValid {
-
 				mappedErrors := make([]*errors.TValidationError, 0)
 
 				for _, validationErr := range errs {
@@ -37,6 +40,9 @@ func ValidateDto[T any]() gin.HandlerFunc {
 			panic(err.Error())
 		}
 
+		if dv, ok := any(obj).(types.TDefaultValueParam); ok {
+			dv.SetDefaultValue()
+		}
 		ctx.Set(constants.CTX_DTO_KEY, obj)
 		ctx.Next()
 	}
@@ -51,9 +57,13 @@ func validationMessage(e validator.FieldError) string {
 	case "email":
 		return fmt.Sprintf("%s must be a valid email address", field)
 	case "min":
-		return fmt.Sprintf("%s must be at least %s characters", field, e.Param())
+		return fmt.Sprintf("%s must be at least %s items", field, e.Param())
 	case "max":
-		return fmt.Sprintf("%s must be at most %s characters", field, e.Param())
+		return fmt.Sprintf("%s must be at most %s items", field, e.Param())
+	case validators.PASSWORD_KEY:
+		return fmt.Sprintf("%s %s", field, validators.PASSWORD_MESSAGE)
+	case validators.PAGINATION_ORDER_KEY:
+		return fmt.Sprintf("%s %s", field, validators.PAGINATION_ORDER_MESSAGE)
 	default:
 		return fmt.Sprintf("%s is invalid", field)
 	}

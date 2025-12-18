@@ -3,9 +3,6 @@ package utils
 import (
 	"math"
 	"net/http"
-	"strconv"
-
-	"github.com/gin-gonic/gin"
 
 	"movies-api-go/infrastructure/errors"
 	"movies-api-go/infrastructure/types"
@@ -53,11 +50,7 @@ func PaginationBuilder[T any](items []T, meta types.TMetaResult) *types.TPaginat
 	})
 }
 
-func PaginationMetaBuilder(httpContext *gin.Context, total int) *types.TMetaResult {
-	// Get query params
-	page, _ := strconv.Atoi(httpContext.DefaultQuery("page", "1"))
-	perPage, _ := strconv.Atoi(httpContext.DefaultQuery("per_page", "10"))
-
+func PaginationMetaBuilder(page int, perPage int, total int64) *types.TMetaResult {
 	// Calculate total page
 	totalPage := int(math.Ceil(float64(total) / float64(perPage)))
 

@@ -3,8 +3,9 @@ package http
 import (
 	"fmt"
 	"movies-api-go/infrastructure/config"
-	"movies-api-go/infrastructure/middlewares"
-	"movies-api-go/interfaces/http/iam/auth"
+	"movies-api-go/interfaces/http/middlewares"
+	"movies-api-go/interfaces/http/modules/iam/auth"
+	"movies-api-go/interfaces/http/modules/iam/user"
 
 	"github.com/gin-contrib/cors"
 	"github.com/gin-gonic/gin"
@@ -27,6 +28,7 @@ func StartListen() {
 
 	/* ----------------------------- Register Router ---------------------------- */
 	auth.RegisterRoutes(router)
+	user.RegisterRoutes(router)
 
 	router.Run(fmt.Sprintf(":%s", config.PORT))
 }

@@ -31,8 +31,10 @@ func RenewTokenHandler(ctx *gin.Context) {
 	ctx.JSON(http.StatusOK, utils.SuccessResult(result))
 }
 
-func LogoutHandler(ctx *gin.Context) {
+func SignOutHandler(ctx *gin.Context) {
 	refreshToken := ctx.MustGet(constants.CTX_TOKEN_KEY).(string)
 
-	authService.Logout(refreshToken)
+	authService.SignOut(refreshToken)
+
+	ctx.JSON(http.StatusOK, utils.SuccessResult(nil))
 }

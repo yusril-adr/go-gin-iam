@@ -26,6 +26,14 @@ func ErrorHandler() gin.HandlerFunc {
 					return
 				}
 
+				if err, ok := rec.(*appErr.TValidationError); ok {
+					mapErrs := make([]*appErr.TValidationError, 0)
+					mapErrs = append(mapErrs, err)
+					ctx.JSON(http.StatusBadRequest, utils.ValidationErrorsResult(mapErrs))
+					ctx.Abort()
+					return
+				}
+
 				resp := utils.ErrorResultWithMessage(http.StatusInternalServerError, "Internal server error")
 
 				trace := string(debug.Stack())

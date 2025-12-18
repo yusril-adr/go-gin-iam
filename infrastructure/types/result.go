@@ -25,8 +25,8 @@ type TPaginationResult[T any] struct {
 }
 
 type TMetaResult struct {
-	Page      int `json:"page"`
-	PerPage   int `json:"per_page"`
-	Total     int `json:"total"`
-	TotalPage int `json:"total_page"`
+	Page      int   `json:"page"`
+	PerPage   int   `json:"per_page"`
+	Total     int64 `json:"total"`
+	TotalPage int   `json:"total_page"`
 }

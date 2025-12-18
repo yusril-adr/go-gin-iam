@@ -1,8 +1,13 @@
 package utils
 
 import (
+	"encoding/json"
+	"movies-api-go/infrastructure/errors"
 	"slices"
 	"strings"
+
+	"github.com/google/uuid"
+	"github.com/sirupsen/logrus"
 )
 
 // Find is a generic helper function to find the first element in a slice
@@ -45,4 +50,31 @@ func StringToSnakeCase(s string) string {
 	}
 
 	return strings.ToLower(result.String())
+}
+
+// If returns the value of trueVal if cond is true, otherwise falseVal.
+func If[T any](cond bool, trueVal, falseVal T) T {
+	if cond {
+		return trueVal
+	}
+	return falseVal
+}
+
+func UUIDChecker(uuidString string, fieldKey string) uuid.UUID {
+	id, err := uuid.Parse(uuidString)
+	if err != nil {
+		panic(errors.ValidationError(fieldKey, err.Error()))
+	}
+
+	return id
+}
+
+func LogJson(data interface{}, logLevel logrus.Level) {
+	jsonData, err := json.Marshal(data)
+	if err != nil {
+		logrus.Error(err)
+		return
+	}
+
+	logrus.WithField("data", string(jsonData)).Log(logLevel, "")
 }

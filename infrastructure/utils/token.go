@@ -2,9 +2,13 @@ package utils
 
 import (
 	"encoding/json"
+	"errors"
 	"time"
 
 	"github.com/golang-jwt/jwt/v5"
+
+	appErrors "movies-api-go/infrastructure/errors"
+	"movies-api-go/modules/iam/auth/messages"
 )
 
 func CreateToken[T any](
@@ -40,6 +44,13 @@ func ParseToken[T any](tokenString string, secret string) T {
 		return []byte(secret), nil
 	}, jwt.WithValidMethods([]string{jwt.SigningMethodHS256.Alg()}))
 	if err != nil {
+		if errors.Is(err, jwt.ErrSignatureInvalid) {
+			panic(appErrors.Unauthorized(messages.ErrTokenExpired))
+		}
+
+		if errors.Is(err, jwt.ErrTokenExpired) {
+			panic(appErrors.Unauthorized(messages.ErrTokenExpired))
+		}
 		panic(err)
 	}
 

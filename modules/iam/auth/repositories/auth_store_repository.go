@@ -2,13 +2,16 @@ package repositories
 
 import (
 	mainDb "movies-api-go/infrastructure/databases/main_db"
+	"movies-api-go/infrastructure/utils"
 	iamModel "movies-api-go/models/main_db/iam"
 
 	"github.com/google/uuid"
+	"gorm.io/gorm"
 )
 
-func SaveUserToken(userToken *iamModel.UserToken) {
-	res := mainDb.Connection.Create(&userToken)
+func Create(userToken *iamModel.UserToken, transaction *gorm.DB) {
+	connection := utils.If(transaction != nil, transaction, mainDb.Connection)
+	res := connection.Create(&userToken)
 
 	err := res.Error
 	if err != nil {
@@ -16,11 +19,11 @@ func SaveUserToken(userToken *iamModel.UserToken) {
 	}
 }
 
-func DeleteUserToken(userId uuid.UUID, token string) {
-	res := mainDb.Connection.Delete(&iamModel.UserToken{
-		UserId: userId,
-		Token:  token,
-	})
+func DeleteByUserIdAndToken(userId uuid.UUID, token string, transaction *gorm.DB) {
+	connection := utils.If(transaction != nil, transaction, mainDb.Connection)
+	res := connection.
+		Where("user_id = ? AND token = ?", userId, token).
+		Delete(&iamModel.UserToken{})
 
 	err := res.Error
 	if err != nil {
