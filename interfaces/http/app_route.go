@@ -5,6 +5,7 @@ import (
 	"movies-api-go/infrastructure/config"
 	"movies-api-go/interfaces/http/middlewares"
 	"movies-api-go/interfaces/http/modules/iam/auth"
+	"movies-api-go/interfaces/http/modules/iam/permission"
 	"movies-api-go/interfaces/http/modules/iam/role"
 	"movies-api-go/interfaces/http/modules/iam/user"
 
@@ -31,6 +32,7 @@ func StartListen() {
 	auth.RegisterRoutes(router)
 	user.RegisterRoutes(router)
 	role.RegisterRoutes(router)
+	permission.RegisterRoutes(router)
 
 	router.Run(fmt.Sprintf(":%s", config.PORT))
 }

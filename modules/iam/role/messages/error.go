@@ -12,6 +12,5 @@ func ErrRolesNotFound(roles []uuid.UUID) string {
 
 var (
 	ErrRoleNotFound        = "Role not found"
-	ErrRoleKeyAlreadyExists = "Role key already exists"
-	ErrRoleAssignedToUsers  = "Cannot delete role that is assigned to users"
+	ErrRoleAssignedToUsers = "Cannot delete role that is assigned to users"
 )
