@@ -6,7 +6,7 @@ import (
 	"os"
 	"path/filepath"
 
-	mainDb "movies-api-go/infrastructure/databases/main_db"
+	mainDb "movies-api-go/infrastructure/databases/maindb"
 	"movies-api-go/infrastructure/utils"
 	"movies-api-go/models/main_db/iam"
 )

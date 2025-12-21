@@ -45,11 +45,15 @@ func ParseToken[T any](tokenString string, secret string) T {
 	}, jwt.WithValidMethods([]string{jwt.SigningMethodHS256.Alg()}))
 	if err != nil {
 		if errors.Is(err, jwt.ErrSignatureInvalid) {
-			panic(appErrors.Unauthorized(messages.ErrTokenExpired))
+			panic(appErrors.Unauthorized(messages.ErrTokenInvalidOrExpired))
 		}
 
 		if errors.Is(err, jwt.ErrTokenExpired) {
-			panic(appErrors.Unauthorized(messages.ErrTokenExpired))
+			panic(appErrors.Unauthorized(messages.ErrTokenInvalidOrExpired))
+		}
+
+		if errors.Is(err, jwt.ErrTokenMalformed) {
+			panic(appErrors.Unauthorized(messages.ErrTokenInvalidOrExpired))
 		}
 		panic(err)
 	}

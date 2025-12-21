@@ -8,7 +8,7 @@ import (
 	"strconv"
 
 	"movies-api-go/constants"
-	mainDb "movies-api-go/infrastructure/databases/main_db"
+	mainDb "movies-api-go/infrastructure/databases/maindb"
 )
 
 func main() {

@@ -2,9 +2,11 @@ package utils
 
 import (
 	"encoding/json"
+	"math/rand"
 	"movies-api-go/infrastructure/errors"
 	"slices"
 	"strings"
+	"time"
 
 	"github.com/google/uuid"
 	"github.com/sirupsen/logrus"
@@ -77,4 +79,43 @@ func LogJson(data interface{}, logLevel logrus.Level) {
 	}
 
 	logrus.WithField("data", string(jsonData)).Log(logLevel, "")
+}
+
+func init() {
+	// Seed random number generator once
+	rand.Seed(time.Now().UnixNano())
+}
+
+// GenerateSlug converts a string to a slug (lowercase with underscores, alphanumeric only)
+// Example: "Super Admin" → "super_admin", "Test Role!" → "test_role"
+func GenerateSlug(s string) string {
+	// Trim whitespace
+	s = strings.TrimSpace(s)
+
+	// Convert to lowercase
+	s = strings.ToLower(s)
+
+	// Replace spaces with underscores
+	s = strings.ReplaceAll(s, " ", "_")
+
+	// Remove special characters (keep only alphanumeric and underscores)
+	var result strings.Builder
+	for _, r := range s {
+		if (r >= 'a' && r <= 'z') || (r >= '0' && r <= '9') || r == '_' {
+			result.WriteRune(r)
+		}
+	}
+
+	return result.String()
+}
+
+// GenerateRandomSuffix generates a random alphanumeric string of specified length
+// Example: GenerateRandomSuffix(4) → "a7k2", "m9p4", etc.
+func GenerateRandomSuffix(length int) string {
+	const charset = "abcdefghijklmnopqrstuvwxyz0123456789"
+	result := make([]byte, length)
+	for i := range result {
+		result[i] = charset[rand.Intn(len(charset))]
+	}
+	return string(result)
 }

@@ -1,7 +1,7 @@
 package main
 
 import (
-	mainDb "movies-api-go/infrastructure/databases/main_db"
+	mainDb "movies-api-go/infrastructure/databases/maindb"
 	"movies-api-go/interfaces/http"
 )
 

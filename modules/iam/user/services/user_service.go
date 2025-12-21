@@ -4,7 +4,7 @@ import (
 	"github.com/google/uuid"
 	"gorm.io/gorm"
 
-	mainDb "movies-api-go/infrastructure/databases/main_db"
+	mainDb "movies-api-go/infrastructure/databases/maindb"
 	"movies-api-go/infrastructure/errors"
 	"movies-api-go/infrastructure/types"
 	"movies-api-go/infrastructure/utils"
@@ -19,11 +19,13 @@ import (
 func CreateUser(dto *params.UserCreate) results.UserResult {
 	roles := roleService.FindAndValidateExistingRoleIds(dto.RoleIds)
 
+	// Validate email uniqueness
 	existingUser := userRepository.FindByEmail(dto.Email)
 	if existingUser != nil {
 		panic(errors.ValidationError("email", messages.ErrUserEmailAlreadyExists))
 	}
 
+	// Hash password
 	var hashedPassword = utils.HashPassword(dto.Password)
 	user := iamModel.User{
 		Name:     dto.Name,

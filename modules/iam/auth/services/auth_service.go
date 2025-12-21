@@ -101,7 +101,7 @@ func Profile(accessToken string) *userResults.UserResult {
 func parsingToken(token string, secret string) *types.TUserPayload {
 	defer func() {
 		if recover() != nil {
-			panic(errors.Unauthorized(messages.ErrTokenExpired))
+			panic(errors.Unauthorized(messages.ErrTokenInvalidOrExpired))
 		}
 	}()
 
@@ -113,7 +113,7 @@ func RenewToken(refreshToken string) *results.AuthTokenResult {
 
 	userToken := authRepository.GetUserToken(payload.Id, refreshToken)
 	if userToken == nil {
-		panic(errors.Unauthorized(messages.ErrTokenExpired))
+		panic(errors.Unauthorized(messages.ErrTokenInvalidOrExpired))
 	}
 
 	user := userRepository.FindById(payload.Id)
@@ -134,7 +134,7 @@ func SignOut(refreshToken string) {
 
 	userToken := authRepository.GetUserToken(payload.Id, refreshToken)
 	if userToken == nil {
-		panic(errors.Unauthorized(messages.ErrTokenExpired))
+		panic(errors.Unauthorized(messages.ErrTokenInvalidOrExpired))
 	}
 
 	authRepository.DeleteByUserIdAndToken(payload.Id, refreshToken, nil)

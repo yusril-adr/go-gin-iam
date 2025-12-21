@@ -2,7 +2,7 @@ package repositories
 
 import (
 	"errors"
-	mainDb "movies-api-go/infrastructure/databases/main_db"
+	mainDb "movies-api-go/infrastructure/databases/maindb"
 	appError "movies-api-go/infrastructure/errors"
 	"movies-api-go/infrastructure/messages"
 	"movies-api-go/infrastructure/types"
@@ -11,7 +11,6 @@ import (
 	"movies-api-go/modules/iam/user/dtos/params"
 
 	"github.com/google/uuid"
-	"github.com/sirupsen/logrus"
 	"gorm.io/gorm"
 )
 
@@ -45,7 +44,6 @@ func Paginate(pagination *params.UserPagination) ([]iamModel.User, *types.TMetaR
 }
 
 func paginateFilter(query *gorm.DB, pagination *params.UserPagination) {
-	utils.LogJson(pagination, logrus.InfoLevel)
 	if pagination.RoleIds != nil && len(*pagination.RoleIds) > 0 {
 		query = query.Joins(`
 			JOIN user_roles ur ON ur.user_id = users.id
