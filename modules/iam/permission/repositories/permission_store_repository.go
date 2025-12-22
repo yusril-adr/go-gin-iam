@@ -1,15 +1,15 @@
 package repositories
 
 import (
-	mainDb "movies-api-go/infrastructure/databases/maindb"
+	"movies-api-go/infrastructure/databases/maindb"
 	"movies-api-go/infrastructure/utils"
-	iamModel "movies-api-go/models/main_db/iam"
+	iamModel "movies-api-go/models/maindb/iam"
 
 	"gorm.io/gorm"
 )
 
 func Create(permission *iamModel.Permission, transaction *gorm.DB) *iamModel.Permission {
-	connection := utils.If(transaction != nil, transaction, mainDb.Connection)
+	connection := utils.If(transaction != nil, transaction, maindb.Connection)
 
 	res := connection.Create(&permission)
 
@@ -22,7 +22,7 @@ func Create(permission *iamModel.Permission, transaction *gorm.DB) *iamModel.Per
 }
 
 func Update(permission *iamModel.Permission, transaction *gorm.DB) *iamModel.Permission {
-	connection := utils.If(transaction != nil, transaction, mainDb.Connection)
+	connection := utils.If(transaction != nil, transaction, maindb.Connection)
 
 	res := connection.Save(&permission)
 	err := res.Error
@@ -34,7 +34,7 @@ func Update(permission *iamModel.Permission, transaction *gorm.DB) *iamModel.Per
 }
 
 func Delete(permission *iamModel.Permission, transaction *gorm.DB) {
-	connection := utils.If(transaction != nil, transaction, mainDb.Connection)
+	connection := utils.If(transaction != nil, transaction, maindb.Connection)
 
 	res := connection.Delete(&permission)
 

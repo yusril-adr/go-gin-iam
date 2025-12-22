@@ -7,6 +7,9 @@ air:
 dev:
 	go run main.go
 
+job-worker:
+	go run interfaces/job_worker/main.go
+
 migrate-up:
 	go run interfaces/cli/migrate/main.go up --db=${db}
 

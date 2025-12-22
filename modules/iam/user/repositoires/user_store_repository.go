@@ -1,15 +1,15 @@
 package repositories
 
 import (
-	mainDb "movies-api-go/infrastructure/databases/maindb"
+	"movies-api-go/infrastructure/databases/maindb"
 	"movies-api-go/infrastructure/utils"
-	iamModel "movies-api-go/models/main_db/iam"
+	iamModel "movies-api-go/models/maindb/iam"
 
 	"gorm.io/gorm"
 )
 
 func Create(user *iamModel.User, transaction *gorm.DB) *iamModel.User {
-	connection := utils.If(transaction != nil, transaction, mainDb.Connection)
+	connection := utils.If(transaction != nil, transaction, maindb.Connection)
 
 	res := connection.Create(&user)
 
@@ -22,7 +22,7 @@ func Create(user *iamModel.User, transaction *gorm.DB) *iamModel.User {
 }
 
 func Update(user *iamModel.User, transaction *gorm.DB) *iamModel.User {
-	connection := utils.If(transaction != nil, transaction, mainDb.Connection)
+	connection := utils.If(transaction != nil, transaction, maindb.Connection)
 
 	// Clear relations
 	user.Roles = nil
@@ -37,7 +37,7 @@ func Update(user *iamModel.User, transaction *gorm.DB) *iamModel.User {
 }
 
 func UpdateUserRole(user *iamModel.User, roles []iamModel.Role, transaction *gorm.DB) {
-	connection := utils.If(transaction != nil, transaction, mainDb.Connection)
+	connection := utils.If(transaction != nil, transaction, maindb.Connection)
 
 	// Clear relations
 	connection.Model(user).Association("Roles").Clear()
@@ -48,7 +48,7 @@ func UpdateUserRole(user *iamModel.User, roles []iamModel.Role, transaction *gor
 }
 
 func Delete(user *iamModel.User, transaction *gorm.DB) {
-	connection := utils.If(transaction != nil, transaction, mainDb.Connection)
+	connection := utils.If(transaction != nil, transaction, maindb.Connection)
 
 	res := connection.Delete(&user)
 

@@ -2,8 +2,8 @@ package repositories
 
 import (
 	"errors"
-	mainDb "movies-api-go/infrastructure/databases/maindb"
-	iamModel "movies-api-go/models/main_db/iam"
+	"movies-api-go/infrastructure/databases/maindb"
+	iamModel "movies-api-go/models/maindb/iam"
 	"time"
 
 	"github.com/google/uuid"
@@ -12,7 +12,7 @@ import (
 
 func GetUserToken(userId uuid.UUID, token string) *iamModel.UserToken {
 	var userToken *iamModel.UserToken
-	res := mainDb.
+	res := maindb.
 		Connection.
 		Where("user_id = ? AND token = ? AND expires_at > ?", userId, token, time.Now()).
 		First(&userToken)

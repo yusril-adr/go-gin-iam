@@ -1,0 +1,19 @@
+package jobs
+
+import (
+	"movies-api-go/infrastructure/jobs"
+
+	"github.com/hibiken/asynq"
+	"github.com/sirupsen/logrus"
+)
+
+var (
+	TypeClearExpiredToken = "iam:auth:clear_expired_token"
+)
+
+func ClearExpiredToken() {
+	task := asynq.NewTask(TypeClearExpiredToken, nil, asynq.MaxRetry(10))
+
+	logrus.Info("Enqueued ", TypeClearExpiredToken, "...")
+	jobs.Client.Enqueue(task)
+}

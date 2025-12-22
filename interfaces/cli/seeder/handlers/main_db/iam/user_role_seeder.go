@@ -8,9 +8,9 @@ import (
 
 	"github.com/google/uuid"
 
-	mainDb "movies-api-go/infrastructure/databases/maindb"
+	"movies-api-go/infrastructure/databases/maindb"
 	"movies-api-go/infrastructure/utils"
-	"movies-api-go/models/main_db/iam"
+	"movies-api-go/models/maindb/iam"
 )
 
 type userRoleSeed struct {
@@ -47,15 +47,15 @@ func UserRoleSeeder() {
 		return s.RoleKey
 	})
 
-	mainDb.InitConnection()
+	maindb.InitConnection()
 
 	// load users
 	var users []iam.User
-	mainDb.Connection.Where("email IN ?", emails).Find(&users)
+	maindb.Connection.Where("email IN ?", emails).Find(&users)
 
 	// load roles
 	var roles []iam.Role
-	mainDb.Connection.Where("key IN ?", roleKeys).Find(&roles)
+	maindb.Connection.Where("key IN ?", roleKeys).Find(&roles)
 
 	// build user_roles candidates
 	var userRoles []iam.UserRole
@@ -99,7 +99,7 @@ func UserRoleSeeder() {
 	})
 
 	var existing []iam.UserRole
-	mainDb.Connection.
+	maindb.Connection.
 		Where("user_id IN ? AND role_id IN ?", userIds, roleIds).
 		Find(&existing)
 
@@ -112,7 +112,7 @@ func UserRoleSeeder() {
 	})
 
 	if len(nonExisting) > 0 {
-		mainDb.Connection.Create(&nonExisting)
+		maindb.Connection.Create(&nonExisting)
 	}
 
 	log.Println("User roles seeded successfully")

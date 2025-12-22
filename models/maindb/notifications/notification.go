@@ -1,8 +1,8 @@
 package notifications
 
 import (
-	models "movies-api-go/models/main_db"
-	"movies-api-go/models/main_db/iam"
+	models "movies-api-go/models/maindb"
+	"movies-api-go/models/maindb/iam"
 )
 
 type Notification struct {

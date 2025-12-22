@@ -9,7 +9,7 @@ import (
 	"movies-api-go/infrastructure/errors"
 	"movies-api-go/infrastructure/types"
 	"movies-api-go/infrastructure/utils"
-	"movies-api-go/models/main_db/iam"
+	"movies-api-go/models/maindb/iam"
 	"movies-api-go/modules/iam/auth/dtos/params"
 	"movies-api-go/modules/iam/auth/dtos/results"
 	"movies-api-go/modules/iam/auth/messages"
@@ -137,5 +137,9 @@ func SignOut(refreshToken string) {
 		panic(errors.Unauthorized(messages.ErrTokenInvalidOrExpired))
 	}
 
-	authRepository.DeleteByUserIdAndToken(payload.Id, refreshToken, nil)
+	authRepository.DeleteTokenWithUserId(refreshToken, payload.Id, nil)
+}
+
+func ClearExpiredToken() {
+	authRepository.DeleteExpiredTokens(nil)
 }

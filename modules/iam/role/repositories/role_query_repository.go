@@ -3,12 +3,12 @@ package repositories
 import (
 	"errors"
 
-	mainDb "movies-api-go/infrastructure/databases/maindb"
+	"movies-api-go/infrastructure/databases/maindb"
 	appError "movies-api-go/infrastructure/errors"
 	"movies-api-go/infrastructure/messages"
 	"movies-api-go/infrastructure/types"
 	"movies-api-go/infrastructure/utils"
-	iamModel "movies-api-go/models/main_db/iam"
+	iamModel "movies-api-go/models/maindb/iam"
 	"movies-api-go/modules/iam/role/dtos/params"
 
 	"github.com/google/uuid"
@@ -18,7 +18,7 @@ import (
 func FindManyByIds(ids []uuid.UUID) []iamModel.Role {
 	var roles []iamModel.Role
 
-	res := mainDb.Connection.Where("id IN ?", ids).Find(&roles)
+	res := maindb.Connection.Where("id IN ?", ids).Find(&roles)
 
 	err := res.Error
 	if err != nil {
@@ -37,7 +37,7 @@ func FindManyByIds(ids []uuid.UUID) []iamModel.Role {
 
 func Paginate(pagination *params.RolePagination) ([]iamModel.Role, *types.TMetaResult) {
 	// Build query
-	query := mainDb.Connection.
+	query := maindb.Connection.
 		Model(&iamModel.Role{}).
 		Preload("Permissions")
 
@@ -119,7 +119,7 @@ func paginateQuery(query *gorm.DB, pagination *params.RolePagination) int64 {
 
 func FindByName(name string) *iamModel.Role {
 	var role *iamModel.Role
-	res := mainDb.Connection.Preload("Permissions").Where("name = ?", name).First(&role)
+	res := maindb.Connection.Preload("Permissions").Where("name = ?", name).First(&role)
 
 	err := res.Error
 	if err != nil {
@@ -134,7 +134,7 @@ func FindByName(name string) *iamModel.Role {
 
 func FindByKey(key string) *iamModel.Role {
 	var role *iamModel.Role
-	res := mainDb.Connection.Preload("Permissions").Where("key = ?", key).First(&role)
+	res := maindb.Connection.Preload("Permissions").Where("key = ?", key).First(&role)
 
 	err := res.Error
 	if err != nil {
@@ -149,7 +149,7 @@ func FindByKey(key string) *iamModel.Role {
 
 func FindById(id uuid.UUID) *iamModel.Role {
 	var role *iamModel.Role
-	res := mainDb.Connection.Preload("Permissions").Where("id = ?", id).First(&role)
+	res := maindb.Connection.Preload("Permissions").Where("id = ?", id).First(&role)
 
 	err := res.Error
 	if err != nil {
@@ -164,7 +164,7 @@ func FindById(id uuid.UUID) *iamModel.Role {
 
 func CountUsersByRoleId(roleId uuid.UUID) int64 {
 	var count int64
-	mainDb.Connection.
+	maindb.Connection.
 		Table("user_roles").
 		Where("role_id = ?", roleId).
 		Count(&count)

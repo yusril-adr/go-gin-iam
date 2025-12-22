@@ -1,6 +1,6 @@
 package iam
 
-import models "movies-api-go/models/main_db"
+import models "movies-api-go/models/maindb"
 
 type Permission struct {
 	models.Base

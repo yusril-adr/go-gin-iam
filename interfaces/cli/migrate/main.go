@@ -8,7 +8,7 @@ import (
 	"strconv"
 
 	"movies-api-go/constants"
-	mainDb "movies-api-go/infrastructure/databases/maindb"
+	"movies-api-go/infrastructure/databases/maindb"
 )
 
 func main() {
@@ -62,7 +62,7 @@ func main() {
 func runUp(db string) {
 	switch db {
 	case constants.DB_LIST_MAIN:
-		mainDb.MigrationUp()
+		maindb.MigrationUp()
 
 	default:
 		log.Fatal("unknown database:", db)
@@ -72,7 +72,7 @@ func runUp(db string) {
 func runDown(db string) {
 	switch db {
 	case constants.DB_LIST_MAIN:
-		mainDb.MigrationDown()
+		maindb.MigrationDown()
 
 	default:
 		log.Fatal("unknown database:", db)
@@ -82,7 +82,7 @@ func runDown(db string) {
 func runForce(db string, version int) {
 	switch db {
 	case constants.DB_LIST_MAIN:
-		mainDb.MifrationForce(version)
+		maindb.MifrationForce(version)
 
 	default:
 		log.Fatal("unknown database:", db)

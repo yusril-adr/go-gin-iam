@@ -1,16 +1,16 @@
 package repositories
 
 import (
-	mainDb "movies-api-go/infrastructure/databases/maindb"
+	"movies-api-go/infrastructure/databases/maindb"
 	"movies-api-go/infrastructure/utils"
-	iamModel "movies-api-go/models/main_db/iam"
+	iamModel "movies-api-go/models/maindb/iam"
 
 	"github.com/sirupsen/logrus"
 	"gorm.io/gorm"
 )
 
 func Create(role *iamModel.Role, transaction *gorm.DB) *iamModel.Role {
-	connection := utils.If(transaction != nil, transaction, mainDb.Connection)
+	connection := utils.If(transaction != nil, transaction, maindb.Connection)
 
 	res := connection.Create(&role)
 
@@ -23,7 +23,7 @@ func Create(role *iamModel.Role, transaction *gorm.DB) *iamModel.Role {
 }
 
 func Update(role *iamModel.Role, transaction *gorm.DB) *iamModel.Role {
-	connection := utils.If(transaction != nil, transaction, mainDb.Connection)
+	connection := utils.If(transaction != nil, transaction, maindb.Connection)
 
 	// Clear relations
 	role.Permissions = nil
@@ -38,7 +38,7 @@ func Update(role *iamModel.Role, transaction *gorm.DB) *iamModel.Role {
 }
 
 func UpdateRolePermission(role *iamModel.Role, permissions []iamModel.Permission, transaction *gorm.DB) {
-	connection := utils.If(transaction != nil, transaction, mainDb.Connection)
+	connection := utils.If(transaction != nil, transaction, maindb.Connection)
 	utils.LogJson(role, logrus.InfoLevel)
 	utils.LogJson(permissions, logrus.InfoLevel)
 
@@ -51,7 +51,7 @@ func UpdateRolePermission(role *iamModel.Role, permissions []iamModel.Permission
 }
 
 func Delete(role *iamModel.Role, transaction *gorm.DB) {
-	connection := utils.If(transaction != nil, transaction, mainDb.Connection)
+	connection := utils.If(transaction != nil, transaction, maindb.Connection)
 
 	res := connection.Delete(&role)
 

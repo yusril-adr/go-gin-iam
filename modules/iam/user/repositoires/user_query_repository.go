@@ -2,12 +2,12 @@ package repositories
 
 import (
 	"errors"
-	mainDb "movies-api-go/infrastructure/databases/maindb"
+	"movies-api-go/infrastructure/databases/maindb"
 	appError "movies-api-go/infrastructure/errors"
 	"movies-api-go/infrastructure/messages"
 	"movies-api-go/infrastructure/types"
 	"movies-api-go/infrastructure/utils"
-	iamModel "movies-api-go/models/main_db/iam"
+	iamModel "movies-api-go/models/maindb/iam"
 	"movies-api-go/modules/iam/user/dtos/params"
 
 	"github.com/google/uuid"
@@ -16,7 +16,7 @@ import (
 
 func Paginate(pagination *params.UserPagination) ([]iamModel.User, *types.TMetaResult) {
 	// Build query
-	query := mainDb.Connection.
+	query := maindb.Connection.
 		Model(&iamModel.User{}).
 		Preload("Roles")
 
@@ -103,7 +103,7 @@ func paginateQuery(query *gorm.DB, pagination *params.UserPagination) int64 {
 
 func FindByEmail(email string) *iamModel.User {
 	var user *iamModel.User
-	res := mainDb.Connection.Preload("Roles").Where("email = ?", email).First(&user)
+	res := maindb.Connection.Preload("Roles").Where("email = ?", email).First(&user)
 
 	err := res.Error
 	if err != nil {
@@ -122,7 +122,7 @@ func FindByEmail(email string) *iamModel.User {
 
 func FindById(id uuid.UUID) *iamModel.User {
 	var user *iamModel.User
-	res := mainDb.Connection.Preload("Roles").Where("id = ?", id).First(&user)
+	res := maindb.Connection.Preload("Roles").Where("id = ?", id).First(&user)
 
 	err := res.Error
 	if err != nil {

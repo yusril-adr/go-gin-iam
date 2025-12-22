@@ -4,11 +4,11 @@ import (
 	"github.com/google/uuid"
 	"gorm.io/gorm"
 
-	mainDb "movies-api-go/infrastructure/databases/maindb"
+	"movies-api-go/infrastructure/databases/maindb"
 	"movies-api-go/infrastructure/errors"
 	"movies-api-go/infrastructure/types"
 	"movies-api-go/infrastructure/utils"
-	iamModel "movies-api-go/models/main_db/iam"
+	iamModel "movies-api-go/models/maindb/iam"
 	roleService "movies-api-go/modules/iam/role/services"
 	"movies-api-go/modules/iam/user/dtos/params"
 	"movies-api-go/modules/iam/user/dtos/results"
@@ -33,7 +33,7 @@ func CreateUser(dto *params.UserCreate) results.UserResult {
 		Password: hashedPassword,
 	}
 
-	transaction := mainDb.Connection.Begin()
+	transaction := maindb.Connection.Begin()
 	savedUserId := func() uuid.UUID {
 		defer func(tx *gorm.DB) {
 			if rec := recover(); rec != nil {
@@ -95,7 +95,7 @@ func UpdateUser(id uuid.UUID, dto *params.UserUpdate) results.UserResult {
 	user.Email = dto.Email
 	user.Password = hashedPassword
 
-	transaction := mainDb.Connection.Begin()
+	transaction := maindb.Connection.Begin()
 
 	func() {
 		defer func(tx *gorm.DB) {

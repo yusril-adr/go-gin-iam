@@ -6,9 +6,9 @@ import (
 	"os"
 	"path/filepath"
 
-	mainDb "movies-api-go/infrastructure/databases/maindb"
+	"movies-api-go/infrastructure/databases/maindb"
 	"movies-api-go/infrastructure/utils"
-	"movies-api-go/models/main_db/iam"
+	"movies-api-go/models/maindb/iam"
 )
 
 /*
@@ -32,9 +32,9 @@ func UserSeeder() {
 
 	jsonUserEmail := utils.Map(users, func(user iam.User) string { return user.Email })
 
-	mainDb.InitConnection()
+	maindb.InitConnection()
 	var existingUsers []iam.User
-	mainDb.Connection.Where("email In ?", jsonUserEmail).Find(&existingUsers)
+	maindb.Connection.Where("email In ?", jsonUserEmail).Find(&existingUsers)
 
 	nonExistingUsers := utils.Filter(users, func(user iam.User) bool {
 		_, isUserFound := utils.Find(existingUsers, func(u iam.User) bool { return u.Email == user.Email })
@@ -46,7 +46,7 @@ func UserSeeder() {
 			users[i].Password = utils.HashPassword(users[i].Password)
 		}
 
-		mainDb.Connection.Create(&nonExistingUsers)
+		maindb.Connection.Create(&nonExistingUsers)
 	}
 
 	log.Println("Users seeded successfully")

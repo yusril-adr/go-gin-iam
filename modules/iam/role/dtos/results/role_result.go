@@ -4,7 +4,7 @@ import (
 	"github.com/google/uuid"
 
 	"movies-api-go/infrastructure/utils"
-	iamModel "movies-api-go/models/main_db/iam"
+	iamModel "movies-api-go/models/maindb/iam"
 	permissionResult "movies-api-go/modules/iam/permission/dtos/results"
 )
 

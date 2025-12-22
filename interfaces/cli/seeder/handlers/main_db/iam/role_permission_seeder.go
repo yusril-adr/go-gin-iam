@@ -8,9 +8,9 @@ import (
 
 	"github.com/google/uuid"
 
-	mainDb "movies-api-go/infrastructure/databases/maindb"
+	"movies-api-go/infrastructure/databases/maindb"
 	"movies-api-go/infrastructure/utils"
-	"movies-api-go/models/main_db/iam"
+	"movies-api-go/models/maindb/iam"
 )
 
 type rolePermissionSeed struct {
@@ -47,15 +47,15 @@ func RolePermissionSeeder() {
 		return s.PermissionKey
 	})
 
-	mainDb.InitConnection()
+	maindb.InitConnection()
 
 	// load roles
 	var roles []iam.Role
-	mainDb.Connection.Where("key IN ?", roleKeys).Find(&roles)
+	maindb.Connection.Where("key IN ?", roleKeys).Find(&roles)
 
 	// load permissions
 	var permissions []iam.Permission
-	mainDb.Connection.Where("key IN ?", permissionKeys).Find(&permissions)
+	maindb.Connection.Where("key IN ?", permissionKeys).Find(&permissions)
 
 	// build role_permissions candidates
 	var rolePermissions []iam.RolePermission
@@ -99,7 +99,7 @@ func RolePermissionSeeder() {
 	})
 
 	var existing []iam.RolePermission
-	mainDb.Connection.
+	maindb.Connection.
 		Where("role_id IN ? AND permission_id IN ?", roleIds, permissionIds).
 		Find(&existing)
 
@@ -112,7 +112,7 @@ func RolePermissionSeeder() {
 	})
 
 	if len(nonExisting) > 0 {
-		mainDb.Connection.Create(&nonExisting)
+		maindb.Connection.Create(&nonExisting)
 	}
 
 	log.Println("Role permissions seeded successfully")

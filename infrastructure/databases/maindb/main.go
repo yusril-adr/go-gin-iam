@@ -1,4 +1,4 @@
-package mainDb
+package maindb
 
 import (
 	"log"

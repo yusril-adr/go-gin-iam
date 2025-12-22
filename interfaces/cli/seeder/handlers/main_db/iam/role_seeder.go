@@ -6,9 +6,9 @@ import (
 	"os"
 	"path/filepath"
 
-	mainDb "movies-api-go/infrastructure/databases/maindb"
+	"movies-api-go/infrastructure/databases/maindb"
 	"movies-api-go/infrastructure/utils"
-	"movies-api-go/models/main_db/iam"
+	"movies-api-go/models/maindb/iam"
 )
 
 /*
@@ -31,10 +31,10 @@ func RoleSeeder() {
 
 	jsonRoleKey := utils.Map(roles, func(role iam.Role) string { return role.Key })
 
-	mainDb.InitConnection()
+	maindb.InitConnection()
 
 	var existingRoles []iam.Role
-	mainDb.Connection.Where("key In ?", jsonRoleKey).Find(&existingRoles)
+	maindb.Connection.Where("key In ?", jsonRoleKey).Find(&existingRoles)
 
 	nonExistingRoles := utils.Filter(roles, func(role iam.Role) bool {
 		_, isRoleFound := utils.Find(existingRoles, func(r iam.Role) bool { return r.Key == role.Key })
@@ -42,7 +42,7 @@ func RoleSeeder() {
 	})
 
 	if len(nonExistingRoles) > 0 {
-		mainDb.Connection.Create(&nonExistingRoles)
+		maindb.Connection.Create(&nonExistingRoles)
 	}
 
 	log.Println("Roles seeded successfully")

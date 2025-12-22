@@ -6,9 +6,9 @@ import (
 	"os"
 	"path/filepath"
 
-	mainDb "movies-api-go/infrastructure/databases/maindb"
+	"movies-api-go/infrastructure/databases/maindb"
 	"movies-api-go/infrastructure/utils"
-	"movies-api-go/models/main_db/iam"
+	"movies-api-go/models/maindb/iam"
 )
 
 /*
@@ -31,10 +31,10 @@ func PermissionSeeder() {
 
 	jsonPermissionKey := utils.Map(permissions, func(permission iam.Permission) string { return permission.Key })
 
-	mainDb.InitConnection()
+	maindb.InitConnection()
 
 	var existingPermissions []iam.Permission
-	mainDb.Connection.Where("key In ?", jsonPermissionKey).Find(&existingPermissions)
+	maindb.Connection.Where("key In ?", jsonPermissionKey).Find(&existingPermissions)
 
 	nonExistingPermissions := utils.Filter(permissions, func(permission iam.Permission) bool {
 		_, isPermissionFound := utils.Find(existingPermissions, func(p iam.Permission) bool { return p.Key == permission.Key })
@@ -42,7 +42,7 @@ func PermissionSeeder() {
 	})
 
 	if len(nonExistingPermissions) > 0 {
-		mainDb.Connection.Create(&nonExistingPermissions)
+		maindb.Connection.Create(&nonExistingPermissions)
 	}
 
 	log.Println("Permissions seeded successfully")

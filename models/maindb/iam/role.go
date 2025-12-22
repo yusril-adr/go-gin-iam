@@ -1,7 +1,7 @@
 package iam
 
 import (
-	models "movies-api-go/models/main_db"
+	models "movies-api-go/models/maindb"
 )
 
 type Role struct {

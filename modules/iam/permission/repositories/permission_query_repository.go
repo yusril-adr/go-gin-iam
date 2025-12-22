@@ -3,12 +3,12 @@ package repositories
 import (
 	"errors"
 
-	mainDb "movies-api-go/infrastructure/databases/maindb"
+	"movies-api-go/infrastructure/databases/maindb"
 	appError "movies-api-go/infrastructure/errors"
 	"movies-api-go/infrastructure/messages"
 	"movies-api-go/infrastructure/types"
 	"movies-api-go/infrastructure/utils"
-	iamModel "movies-api-go/models/main_db/iam"
+	iamModel "movies-api-go/models/maindb/iam"
 	"movies-api-go/modules/iam/permission/dtos/params"
 
 	"github.com/google/uuid"
@@ -18,7 +18,7 @@ import (
 func FindManyByIds(ids []uuid.UUID) []iamModel.Permission {
 	var permissions []iamModel.Permission
 
-	res := mainDb.Connection.Where("id IN ?", ids).Find(&permissions)
+	res := maindb.Connection.Where("id IN ?", ids).Find(&permissions)
 
 	err := res.Error
 	if err != nil {
@@ -37,7 +37,7 @@ func FindManyByIds(ids []uuid.UUID) []iamModel.Permission {
 
 func FindById(id uuid.UUID) *iamModel.Permission {
 	var permission *iamModel.Permission
-	res := mainDb.Connection.Where("id = ?", id).First(&permission)
+	res := maindb.Connection.Where("id = ?", id).First(&permission)
 
 	err := res.Error
 	if err != nil {
@@ -52,7 +52,7 @@ func FindById(id uuid.UUID) *iamModel.Permission {
 
 func FindByKey(key string) *iamModel.Permission {
 	var permission *iamModel.Permission
-	res := mainDb.Connection.Where("key = ?", key).First(&permission)
+	res := maindb.Connection.Where("key = ?", key).First(&permission)
 
 	err := res.Error
 	if err != nil {
@@ -67,7 +67,7 @@ func FindByKey(key string) *iamModel.Permission {
 
 func FindByName(name string) *iamModel.Permission {
 	var permission *iamModel.Permission
-	res := mainDb.Connection.Where("name = ?", name).First(&permission)
+	res := maindb.Connection.Where("name = ?", name).First(&permission)
 
 	err := res.Error
 	if err != nil {
@@ -82,7 +82,7 @@ func FindByName(name string) *iamModel.Permission {
 
 func Paginate(pagination *params.PermissionPagination) ([]iamModel.Permission, *types.TMetaResult) {
 	// Build query
-	query := mainDb.Connection.Model(&iamModel.Permission{})
+	query := maindb.Connection.Model(&iamModel.Permission{})
 
 	paginateSearch(query, pagination)
 	paginateSort(query, pagination)
@@ -153,7 +153,7 @@ func paginateQuery(query *gorm.DB, pagination *params.PermissionPagination) int6
 
 func CountRolesByPermissionId(permissionId uuid.UUID) int64 {
 	var count int64
-	mainDb.Connection.
+	maindb.Connection.
 		Table("role_permissions").
 		Where("permission_id = ?", permissionId).
 		Count(&count)

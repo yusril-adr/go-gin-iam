@@ -6,11 +6,11 @@ import (
 	"github.com/google/uuid"
 	"gorm.io/gorm"
 
-	mainDb "movies-api-go/infrastructure/databases/maindb"
+	"movies-api-go/infrastructure/databases/maindb"
 	"movies-api-go/infrastructure/errors"
 	"movies-api-go/infrastructure/types"
 	"movies-api-go/infrastructure/utils"
-	iamModel "movies-api-go/models/main_db/iam"
+	iamModel "movies-api-go/models/maindb/iam"
 	permissionService "movies-api-go/modules/iam/permission/services"
 	"movies-api-go/modules/iam/role/dtos/params"
 	"movies-api-go/modules/iam/role/dtos/results"
@@ -76,7 +76,7 @@ func CreateRole(dto *params.RoleCreate) results.RoleResult {
 		Key:  generatedKey,
 	}
 
-	transaction := mainDb.Connection.Begin()
+	transaction := maindb.Connection.Begin()
 	savedRoleId := func() uuid.UUID {
 		defer func(tx *gorm.DB) {
 			if rec := recover(); rec != nil {
@@ -131,7 +131,7 @@ func UpdateRole(id uuid.UUID, dto *params.RoleUpdate) results.RoleResult {
 	role.Name = dto.Name
 	// role.Key stays as-is (NOT regenerated)
 
-	transaction := mainDb.Connection.Begin()
+	transaction := maindb.Connection.Begin()
 
 	func() {
 		defer func(tx *gorm.DB) {
