@@ -82,7 +82,7 @@ func runDown(db string) {
 func runForce(db string, version int) {
 	switch db {
 	case constants.DB_LIST_MAIN:
-		maindb.MifrationForce(version)
+		maindb.MigrationForce(version)
 
 	default:
 		log.Fatal("unknown database:", db)

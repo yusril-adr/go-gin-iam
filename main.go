@@ -23,11 +23,6 @@ func initScheduler() {
 	scheduler := cron.New()
 
 	scheduler.AddFunc("0 0 * * *", authJobs.ClearExpiredToken)
-	scheduler.AddFunc("* * * * *", authJobs.ClearExpiredToken)
-	scheduler.AddFunc("* * * * *", authJobs.ClearExpiredToken)
-	scheduler.AddFunc("* * * * *", authJobs.ClearExpiredToken)
-	scheduler.AddFunc("* * * * *", authJobs.ClearExpiredToken)
-	scheduler.AddFunc("* * * * *", authJobs.ClearExpiredToken)
 
 	scheduler.Start()
 }

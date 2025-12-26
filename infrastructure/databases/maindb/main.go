@@ -90,7 +90,7 @@ func MigrationDown() {
 	}
 }
 
-func MifrationForce(version int) {
+func MigrationForce(version int) {
 	InitConnection()
 	m := initMigration()
 
