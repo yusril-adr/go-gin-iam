@@ -1,7 +1,7 @@
 package jobs
 
 import (
-	"movies-api-go/infrastructure/jobs"
+	asyncqintegration "movies-api-go/infrastructure/integrations/asyncq"
 
 	"github.com/hibiken/asynq"
 	"github.com/sirupsen/logrus"
@@ -15,5 +15,5 @@ func ClearExpiredToken() {
 	task := asynq.NewTask(TypeClearExpiredToken, nil, asynq.MaxRetry(10))
 
 	logrus.Info("Enqueued ", TypeClearExpiredToken, "...")
-	jobs.Client.Enqueue(task)
+	asyncqintegration.Client.Enqueue(task)
 }

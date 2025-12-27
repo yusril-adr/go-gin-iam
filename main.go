@@ -4,7 +4,7 @@ import (
 	"github.com/robfig/cron/v3"
 
 	"movies-api-go/infrastructure/databases/maindb"
-	"movies-api-go/infrastructure/jobs"
+	asyncqintegration "movies-api-go/infrastructure/integrations/asyncq"
 	"movies-api-go/interfaces/http"
 	authJobs "movies-api-go/modules/iam/auth/jobs"
 )
@@ -12,7 +12,7 @@ import (
 func main() {
 	maindb.InitConnection()
 
-	jobs.InitClient()
+	asyncqintegration.InitClient()
 
 	initScheduler()
 

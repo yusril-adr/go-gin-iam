@@ -14,25 +14,25 @@ import (
 )
 
 func StartListen() {
-	router := gin.Default()
+	app := gin.Default()
 
 	// All origins allowed by default
-	router.Use(
+	app.Use(
 		cors.Default(),
 		middlewares.ErrorHandler(),
 	)
 
-	router.GET("/health", func(c *gin.Context) {
+	app.GET("/health", func(c *gin.Context) {
 		c.JSON(200, gin.H{
 			"message": "Service is running, and Healty",
 		})
 	})
 
 	/* ----------------------------- Register Router ---------------------------- */
-	auth.RegisterRoutes(router)
-	user.RegisterRoutes(router)
-	role.RegisterRoutes(router)
-	permission.RegisterRoutes(router)
+	auth.RegisterRoutes(app)
+	user.RegisterRoutes(app)
+	role.RegisterRoutes(app)
+	permission.RegisterRoutes(app)
 
-	router.Run(fmt.Sprintf(":%s", config.PORT))
+	app.Run(fmt.Sprintf(":%s", config.PORT))
 }
