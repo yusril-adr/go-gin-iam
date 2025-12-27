@@ -41,16 +41,22 @@ func ValidateDto[T any]() gin.HandlerFunc {
 					))
 				}
 
-				ctx.JSON(http.StatusBadRequest, utils.ValidationErrorsResult(mappedErrors))
+				ctx.AbortWithStatusJSON(http.StatusBadRequest, utils.ValidationErrorsResult(mappedErrors))
 				return
 			}
 
-			panic(err.Error())
+			// Binding / type error (e.g. "abc" → int)
+			ctx.AbortWithStatusJSON(
+				http.StatusBadRequest,
+				utils.ErrorResult(http.StatusBadRequest, err),
+			)
+			return
 		}
 
 		if dv, ok := any(obj).(types.TDefaultValueParam); ok {
 			dv.SetDefaultValue()
 		}
+
 		ctx.Set(constants.CTX_DTO_KEY, obj)
 		ctx.Next()
 	}

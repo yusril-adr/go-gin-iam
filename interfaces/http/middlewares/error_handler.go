@@ -29,8 +29,7 @@ func ErrorHandler() gin.HandlerFunc {
 				if err, ok := rec.(*appErr.TValidationError); ok {
 					mapErrs := make([]*appErr.TValidationError, 0)
 					mapErrs = append(mapErrs, err)
-					ctx.JSON(http.StatusBadRequest, utils.ValidationErrorsResult(mapErrs))
-					ctx.Abort()
+					ctx.AbortWithStatusJSON(http.StatusBadRequest, utils.ValidationErrorsResult(mapErrs))
 					return
 				}
 
@@ -45,11 +44,10 @@ func ErrorHandler() gin.HandlerFunc {
 					resp.Trace = trace
 				}
 
-				ctx.JSON(
+				ctx.AbortWithStatusJSON(
 					http.StatusInternalServerError,
 					resp,
 				)
-				ctx.Abort()
 			}
 		}()
 
