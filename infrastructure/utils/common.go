@@ -6,7 +6,6 @@ import (
 	"movies-api-go/infrastructure/errors"
 	"slices"
 	"strings"
-	"time"
 
 	"github.com/google/uuid"
 	"github.com/sirupsen/logrus"
@@ -79,11 +78,6 @@ func LogJson(data interface{}, logLevel logrus.Level) {
 	}
 
 	logrus.WithField("data", string(jsonData)).Log(logLevel, "")
-}
-
-func init() {
-	// Seed random number generator once
-	rand.Seed(time.Now().UnixNano())
 }
 
 // GenerateSlug converts a string to a slug (lowercase with underscores, alphanumeric only)

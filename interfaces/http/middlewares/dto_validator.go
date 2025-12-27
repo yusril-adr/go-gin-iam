@@ -5,6 +5,7 @@ import (
 	"net/http"
 
 	"github.com/gin-gonic/gin"
+	"github.com/gin-gonic/gin/binding"
 	"github.com/go-playground/validator/v10"
 
 	"movies-api-go/constants"
@@ -14,8 +15,15 @@ import (
 	"movies-api-go/infrastructure/validators"
 )
 
+func initCustomValidator() {
+	if v, ok := binding.Validator.Engine().(*validator.Validate); ok {
+		v.RegisterValidation(validators.PASSWORD_KEY, validators.PasswordValidator)
+		v.RegisterValidation(validators.PAGINATION_ORDER_KEY, validators.PaginationOrderValidator)
+	}
+}
+
 func ValidateDto[T any]() gin.HandlerFunc {
-	validators.InitCustomValidator()
+	initCustomValidator()
 
 	return func(ctx *gin.Context) {
 		obj := new(T)
