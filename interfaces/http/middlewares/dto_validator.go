@@ -8,11 +8,11 @@ import (
 	"github.com/gin-gonic/gin/binding"
 	"github.com/go-playground/validator/v10"
 
-	"movies-api-go/constants"
-	"movies-api-go/infrastructure/errors"
-	"movies-api-go/infrastructure/types"
-	"movies-api-go/infrastructure/utils"
-	"movies-api-go/infrastructure/validators"
+	"iam-service/constants"
+	"iam-service/infrastructure/errors"
+	"iam-service/infrastructure/types"
+	"iam-service/infrastructure/utils"
+	"iam-service/infrastructure/validators"
 )
 
 func initCustomValidator() {

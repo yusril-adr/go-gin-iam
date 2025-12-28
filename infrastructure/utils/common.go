@@ -2,8 +2,8 @@ package utils
 
 import (
 	"encoding/json"
+	"iam-service/infrastructure/errors"
 	"math/rand"
-	"movies-api-go/infrastructure/errors"
 	"slices"
 	"strings"
 

@@ -2,8 +2,8 @@ package repositories
 
 import (
 	"errors"
-	"movies-api-go/infrastructure/databases/maindb"
-	iamModel "movies-api-go/models/maindb/iam"
+	"iam-service/infrastructure/databases/maindb"
+	iamModel "iam-service/models/maindb/iam"
 	"time"
 
 	"github.com/google/uuid"

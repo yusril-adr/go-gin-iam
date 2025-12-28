@@ -1,7 +1,7 @@
 package params
 
 import (
-	"movies-api-go/infrastructure/dtos/params"
+	"iam-service/infrastructure/dtos/params"
 
 	"github.com/google/uuid"
 )

@@ -1,9 +1,9 @@
 package repositories
 
 import (
-	"movies-api-go/infrastructure/databases/maindb"
-	"movies-api-go/infrastructure/utils"
-	iamModel "movies-api-go/models/maindb/iam"
+	"iam-service/infrastructure/databases/maindb"
+	"iam-service/infrastructure/utils"
+	iamModel "iam-service/models/maindb/iam"
 
 	"github.com/sirupsen/logrus"
 	"gorm.io/gorm"

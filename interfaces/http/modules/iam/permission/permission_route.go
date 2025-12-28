@@ -1,8 +1,8 @@
 package permission
 
 import (
-	"movies-api-go/interfaces/http/middlewares"
-	"movies-api-go/modules/iam/permission/dtos/params"
+	"iam-service/interfaces/http/middlewares"
+	"iam-service/modules/iam/permission/dtos/params"
 
 	"github.com/gin-gonic/gin"
 )

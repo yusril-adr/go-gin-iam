@@ -5,9 +5,9 @@ import (
 	"fmt"
 	"strings"
 
-	"movies-api-go/constants"
-	seeder "movies-api-go/interfaces/cli/seeder/handlers/main_db/iam"
-	"movies-api-go/interfaces/cli/seeder/helpers"
+	"iam-service/constants"
+	seeder "iam-service/interfaces/cli/seeder/handlers/main_db/iam"
+	"iam-service/interfaces/cli/seeder/helpers"
 )
 
 func main() {

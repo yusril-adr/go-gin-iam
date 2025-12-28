@@ -1,8 +1,8 @@
 package role
 
 import (
-	"movies-api-go/interfaces/http/middlewares"
-	"movies-api-go/modules/iam/role/dtos/params"
+	"iam-service/interfaces/http/middlewares"
+	"iam-service/modules/iam/role/dtos/params"
 
 	"github.com/gin-gonic/gin"
 )

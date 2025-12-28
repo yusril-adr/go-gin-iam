@@ -1,10 +1,10 @@
 package auth
 
 import (
-	"movies-api-go/constants"
-	"movies-api-go/infrastructure/utils"
-	"movies-api-go/modules/iam/auth/dtos/params"
-	authService "movies-api-go/modules/iam/auth/services"
+	"iam-service/constants"
+	"iam-service/infrastructure/utils"
+	"iam-service/modules/iam/auth/dtos/params"
+	authService "iam-service/modules/iam/auth/services"
 	"net/http"
 
 	"github.com/gin-gonic/gin"

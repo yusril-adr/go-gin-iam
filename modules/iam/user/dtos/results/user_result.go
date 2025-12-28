@@ -1,9 +1,9 @@
 package results
 
 import (
-	"movies-api-go/infrastructure/utils"
-	iamModel "movies-api-go/models/maindb/iam"
-	"movies-api-go/modules/iam/role/dtos/results"
+	"iam-service/infrastructure/utils"
+	iamModel "iam-service/models/maindb/iam"
+	"iam-service/modules/iam/role/dtos/results"
 
 	"github.com/google/uuid"
 )

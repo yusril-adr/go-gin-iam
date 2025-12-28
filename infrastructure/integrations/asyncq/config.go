@@ -6,7 +6,7 @@ import (
 
 	"github.com/hibiken/asynq"
 
-	"movies-api-go/infrastructure/config"
+	"iam-service/infrastructure/config"
 )
 
 func GetConfig() (asynq.Config, asynq.RedisClientOpt) {

@@ -1,7 +1,7 @@
 package config
 
 import (
-	"movies-api-go/infrastructure/utils"
+	"iam-service/infrastructure/utils"
 )
 
 var (

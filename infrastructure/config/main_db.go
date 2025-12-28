@@ -1,6 +1,6 @@
 package config
 
-import utils "movies-api-go/infrastructure/utils"
+import utils "iam-service/infrastructure/utils"
 
 var (
 	MAIN_DB_HOST                          = utils.GetEnv("MAIN_DB_HOST", "")

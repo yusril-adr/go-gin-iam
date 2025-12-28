@@ -4,8 +4,8 @@ import (
 	"math"
 	"net/http"
 
-	"movies-api-go/infrastructure/errors"
-	"movies-api-go/infrastructure/types"
+	"iam-service/infrastructure/errors"
+	"iam-service/infrastructure/types"
 )
 
 func SuccessResult(data interface{}) *types.TBaseResult {

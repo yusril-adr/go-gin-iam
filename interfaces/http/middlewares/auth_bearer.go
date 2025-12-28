@@ -6,11 +6,11 @@ import (
 	"github.com/gin-gonic/gin"
 	"github.com/sirupsen/logrus"
 
-	"movies-api-go/constants"
-	"movies-api-go/infrastructure/config"
-	"movies-api-go/infrastructure/errors"
-	"movies-api-go/infrastructure/types"
-	"movies-api-go/infrastructure/utils"
+	"iam-service/constants"
+	"iam-service/infrastructure/config"
+	"iam-service/infrastructure/errors"
+	"iam-service/infrastructure/types"
+	"iam-service/infrastructure/utils"
 )
 
 func BearerAccessTokenAuth() gin.HandlerFunc {

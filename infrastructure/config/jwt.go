@@ -1,6 +1,6 @@
 package config
 
-import "movies-api-go/infrastructure/utils"
+import "iam-service/infrastructure/utils"
 
 var (
 	JWT_ACCESS_TOKEN_SECRET      = utils.GetEnv("JWT_ACCESS_TOKEN_SECRET", "secret")

@@ -6,9 +6,9 @@ import (
 	"github.com/hibiken/asynq"
 	"github.com/sirupsen/logrus"
 
-	asyncqintegration "movies-api-go/infrastructure/integrations/asyncq"
-	authWorker "movies-api-go/interfaces/job_worker/modules/iam/auth"
-	authJobs "movies-api-go/modules/iam/auth/jobs"
+	asyncqintegration "iam-service/infrastructure/integrations/asyncq"
+	authWorker "iam-service/interfaces/job_worker/modules/iam/auth"
+	authJobs "iam-service/modules/iam/auth/jobs"
 )
 
 func StartListen() {

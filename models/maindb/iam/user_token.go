@@ -5,7 +5,7 @@ import (
 
 	"github.com/google/uuid"
 
-	models "movies-api-go/models/maindb"
+	models "iam-service/models/maindb"
 )
 
 type UserToken struct {

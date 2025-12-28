@@ -1,8 +1,8 @@
 package params
 
 import (
-	"movies-api-go/constants"
-	"movies-api-go/infrastructure/types"
+	"iam-service/constants"
+	"iam-service/infrastructure/types"
 )
 
 type Pagination struct {

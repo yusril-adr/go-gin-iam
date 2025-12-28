@@ -3,13 +3,13 @@ package repositories
 import (
 	"errors"
 
-	"movies-api-go/infrastructure/databases/maindb"
-	appError "movies-api-go/infrastructure/errors"
-	"movies-api-go/infrastructure/messages"
-	"movies-api-go/infrastructure/types"
-	"movies-api-go/infrastructure/utils"
-	iamModel "movies-api-go/models/maindb/iam"
-	"movies-api-go/modules/iam/role/dtos/params"
+	"iam-service/infrastructure/databases/maindb"
+	appError "iam-service/infrastructure/errors"
+	"iam-service/infrastructure/messages"
+	"iam-service/infrastructure/types"
+	"iam-service/infrastructure/utils"
+	iamModel "iam-service/models/maindb/iam"
+	"iam-service/modules/iam/role/dtos/params"
 
 	"github.com/google/uuid"
 	"gorm.io/gorm"

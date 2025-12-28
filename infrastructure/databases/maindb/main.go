@@ -9,8 +9,8 @@ import (
 	_ "github.com/golang-migrate/migrate/v4/source/file"
 	"gorm.io/gorm"
 
-	"movies-api-go/infrastructure/config"
-	"movies-api-go/infrastructure/databases/helpers/postgresql"
+	"iam-service/infrastructure/config"
+	"iam-service/infrastructure/databases/helpers/postgresql"
 )
 
 // Exported for Database Connection

@@ -5,17 +5,17 @@ import (
 
 	"github.com/google/uuid"
 
-	"movies-api-go/infrastructure/config"
-	"movies-api-go/infrastructure/errors"
-	"movies-api-go/infrastructure/types"
-	"movies-api-go/infrastructure/utils"
-	"movies-api-go/models/maindb/iam"
-	"movies-api-go/modules/iam/auth/dtos/params"
-	"movies-api-go/modules/iam/auth/dtos/results"
-	"movies-api-go/modules/iam/auth/messages"
-	authRepository "movies-api-go/modules/iam/auth/repositories"
-	userResults "movies-api-go/modules/iam/user/dtos/results"
-	userRepository "movies-api-go/modules/iam/user/repositoires"
+	"iam-service/infrastructure/config"
+	"iam-service/infrastructure/errors"
+	"iam-service/infrastructure/types"
+	"iam-service/infrastructure/utils"
+	"iam-service/models/maindb/iam"
+	"iam-service/modules/iam/auth/dtos/params"
+	"iam-service/modules/iam/auth/dtos/results"
+	"iam-service/modules/iam/auth/messages"
+	authRepository "iam-service/modules/iam/auth/repositories"
+	userResults "iam-service/modules/iam/user/dtos/results"
+	userRepository "iam-service/modules/iam/user/repositoires"
 )
 
 func SignIn(dto *params.AuthSignInParam) *results.AuthSignInResult {

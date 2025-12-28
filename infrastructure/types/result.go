@@ -1,6 +1,6 @@
 package types
 
-import "movies-api-go/infrastructure/errors"
+import "iam-service/infrastructure/errors"
 
 type TBaseResult struct {
 	StatusCode int `json:"status_code"`

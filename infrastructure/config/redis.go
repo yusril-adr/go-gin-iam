@@ -1,6 +1,6 @@
 package config
 
-import utils "movies-api-go/infrastructure/utils"
+import utils "iam-service/infrastructure/utils"
 
 var (
 	REDIS_HOST     = utils.GetEnv("REDIS_HOST", "localhost")

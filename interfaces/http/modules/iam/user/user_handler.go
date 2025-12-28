@@ -1,10 +1,10 @@
 package user
 
 import (
-	"movies-api-go/constants"
-	"movies-api-go/infrastructure/utils"
-	"movies-api-go/modules/iam/user/dtos/params"
-	userService "movies-api-go/modules/iam/user/services"
+	"iam-service/constants"
+	"iam-service/infrastructure/utils"
+	"iam-service/modules/iam/user/dtos/params"
+	userService "iam-service/modules/iam/user/services"
 	"net/http"
 
 	"github.com/gin-gonic/gin"

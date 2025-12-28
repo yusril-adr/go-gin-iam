@@ -1,8 +1,8 @@
 package config
 
 import (
-	"movies-api-go/constants"
-	"movies-api-go/infrastructure/utils"
+	"iam-service/constants"
+	"iam-service/infrastructure/utils"
 )
 
 var (

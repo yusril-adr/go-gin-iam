@@ -8,10 +8,10 @@ import (
 	"github.com/gin-gonic/gin"
 	"github.com/sirupsen/logrus"
 
-	"movies-api-go/constants"
-	"movies-api-go/infrastructure/config"
-	appErr "movies-api-go/infrastructure/errors"
-	"movies-api-go/infrastructure/utils"
+	"iam-service/constants"
+	"iam-service/infrastructure/config"
+	appErr "iam-service/infrastructure/errors"
+	"iam-service/infrastructure/utils"
 )
 
 func ErrorHandler() gin.HandlerFunc {

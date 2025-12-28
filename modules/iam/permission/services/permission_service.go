@@ -6,15 +6,15 @@ import (
 	"github.com/google/uuid"
 	"gorm.io/gorm"
 
-	"movies-api-go/infrastructure/databases/maindb"
-	"movies-api-go/infrastructure/errors"
-	"movies-api-go/infrastructure/types"
-	"movies-api-go/infrastructure/utils"
-	iamModel "movies-api-go/models/maindb/iam"
-	"movies-api-go/modules/iam/permission/dtos/params"
-	"movies-api-go/modules/iam/permission/dtos/results"
-	"movies-api-go/modules/iam/permission/messages"
-	permissionRepository "movies-api-go/modules/iam/permission/repositories"
+	"iam-service/infrastructure/databases/maindb"
+	"iam-service/infrastructure/errors"
+	"iam-service/infrastructure/types"
+	"iam-service/infrastructure/utils"
+	iamModel "iam-service/models/maindb/iam"
+	"iam-service/modules/iam/permission/dtos/params"
+	"iam-service/modules/iam/permission/dtos/results"
+	"iam-service/modules/iam/permission/messages"
+	permissionRepository "iam-service/modules/iam/permission/repositories"
 )
 
 func FindAndValidateExistingPermissionIds(permissionIds []uuid.UUID) []iamModel.Permission {

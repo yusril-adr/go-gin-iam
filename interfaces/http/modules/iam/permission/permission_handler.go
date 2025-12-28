@@ -3,10 +3,10 @@ package permission
 import (
 	"net/http"
 
-	"movies-api-go/constants"
-	"movies-api-go/infrastructure/utils"
-	"movies-api-go/modules/iam/permission/dtos/params"
-	permissionService "movies-api-go/modules/iam/permission/services"
+	"iam-service/constants"
+	"iam-service/infrastructure/utils"
+	"iam-service/modules/iam/permission/dtos/params"
+	permissionService "iam-service/modules/iam/permission/services"
 
 	"github.com/gin-gonic/gin"
 )

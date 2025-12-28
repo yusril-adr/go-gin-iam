@@ -3,9 +3,9 @@ package results
 import (
 	"github.com/google/uuid"
 
-	"movies-api-go/infrastructure/utils"
-	iamModel "movies-api-go/models/maindb/iam"
-	permissionResult "movies-api-go/modules/iam/permission/dtos/results"
+	"iam-service/infrastructure/utils"
+	iamModel "iam-service/models/maindb/iam"
+	permissionResult "iam-service/modules/iam/permission/dtos/results"
 )
 
 type RoleResult struct {

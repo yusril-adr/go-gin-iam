@@ -3,10 +3,10 @@ package role
 import (
 	"net/http"
 
-	"movies-api-go/constants"
-	"movies-api-go/infrastructure/utils"
-	"movies-api-go/modules/iam/role/dtos/params"
-	roleService "movies-api-go/modules/iam/role/services"
+	"iam-service/constants"
+	"iam-service/infrastructure/utils"
+	"iam-service/modules/iam/role/dtos/params"
+	roleService "iam-service/modules/iam/role/services"
 
 	"github.com/gin-gonic/gin"
 )

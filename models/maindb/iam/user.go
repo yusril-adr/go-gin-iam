@@ -1,7 +1,7 @@
 package iam
 
 import (
-	models "movies-api-go/models/maindb"
+	models "iam-service/models/maindb"
 )
 
 type User struct {

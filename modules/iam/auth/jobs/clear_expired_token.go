@@ -1,7 +1,7 @@
 package jobs
 
 import (
-	asyncqintegration "movies-api-go/infrastructure/integrations/asyncq"
+	asyncqintegration "iam-service/infrastructure/integrations/asyncq"
 
 	"github.com/hibiken/asynq"
 	"github.com/sirupsen/logrus"

@@ -4,16 +4,16 @@ import (
 	"github.com/google/uuid"
 	"gorm.io/gorm"
 
-	"movies-api-go/infrastructure/databases/maindb"
-	"movies-api-go/infrastructure/errors"
-	"movies-api-go/infrastructure/types"
-	"movies-api-go/infrastructure/utils"
-	iamModel "movies-api-go/models/maindb/iam"
-	roleService "movies-api-go/modules/iam/role/services"
-	"movies-api-go/modules/iam/user/dtos/params"
-	"movies-api-go/modules/iam/user/dtos/results"
-	"movies-api-go/modules/iam/user/messages"
-	userRepository "movies-api-go/modules/iam/user/repositoires"
+	"iam-service/infrastructure/databases/maindb"
+	"iam-service/infrastructure/errors"
+	"iam-service/infrastructure/types"
+	"iam-service/infrastructure/utils"
+	iamModel "iam-service/models/maindb/iam"
+	roleService "iam-service/modules/iam/role/services"
+	"iam-service/modules/iam/user/dtos/params"
+	"iam-service/modules/iam/user/dtos/results"
+	"iam-service/modules/iam/user/messages"
+	userRepository "iam-service/modules/iam/user/repositoires"
 )
 
 func CreateUser(dto *params.UserCreate) results.UserResult {

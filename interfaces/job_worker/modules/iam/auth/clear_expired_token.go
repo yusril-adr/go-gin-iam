@@ -6,7 +6,7 @@ import (
 	"github.com/hibiken/asynq"
 	"github.com/sirupsen/logrus"
 
-	authService "movies-api-go/modules/iam/auth/services"
+	authService "iam-service/modules/iam/auth/services"
 )
 
 func ClearExpiredTokenHandler(ctx context.Context, t *asynq.Task) error {

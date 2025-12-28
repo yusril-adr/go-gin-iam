@@ -6,9 +6,9 @@ import (
 	"os"
 	"path/filepath"
 
-	"movies-api-go/infrastructure/databases/maindb"
-	"movies-api-go/infrastructure/utils"
-	"movies-api-go/models/maindb/iam"
+	"iam-service/infrastructure/databases/maindb"
+	"iam-service/infrastructure/utils"
+	"iam-service/models/maindb/iam"
 )
 
 /*

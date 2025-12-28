@@ -3,7 +3,7 @@ package results
 import (
 	"github.com/google/uuid"
 
-	iamModel "movies-api-go/models/maindb/iam"
+	iamModel "iam-service/models/maindb/iam"
 )
 
 type PermissionResult struct {

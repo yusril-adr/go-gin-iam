@@ -1,4 +1,4 @@
-module movies-api-go
+module iam-service
 
 go 1.25
 

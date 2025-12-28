@@ -6,16 +6,16 @@ import (
 	"github.com/google/uuid"
 	"gorm.io/gorm"
 
-	"movies-api-go/infrastructure/databases/maindb"
-	"movies-api-go/infrastructure/errors"
-	"movies-api-go/infrastructure/types"
-	"movies-api-go/infrastructure/utils"
-	iamModel "movies-api-go/models/maindb/iam"
-	permissionService "movies-api-go/modules/iam/permission/services"
-	"movies-api-go/modules/iam/role/dtos/params"
-	"movies-api-go/modules/iam/role/dtos/results"
-	"movies-api-go/modules/iam/role/messages"
-	roleRepository "movies-api-go/modules/iam/role/repositories"
+	"iam-service/infrastructure/databases/maindb"
+	"iam-service/infrastructure/errors"
+	"iam-service/infrastructure/types"
+	"iam-service/infrastructure/utils"
+	iamModel "iam-service/models/maindb/iam"
+	permissionService "iam-service/modules/iam/permission/services"
+	"iam-service/modules/iam/role/dtos/params"
+	"iam-service/modules/iam/role/dtos/results"
+	"iam-service/modules/iam/role/messages"
+	roleRepository "iam-service/modules/iam/role/repositories"
 )
 
 func FindAndValidateExistingRoleIds(roleIds []uuid.UUID) []iamModel.Role {

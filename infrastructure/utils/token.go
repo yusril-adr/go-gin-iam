@@ -7,8 +7,8 @@ import (
 
 	"github.com/golang-jwt/jwt/v5"
 
-	appErrors "movies-api-go/infrastructure/errors"
-	"movies-api-go/modules/iam/auth/messages"
+	appErrors "iam-service/infrastructure/errors"
+	"iam-service/modules/iam/auth/messages"
 )
 
 func CreateToken[T any](

@@ -2,7 +2,7 @@ package validators
 
 import (
 	"fmt"
-	"movies-api-go/constants"
+	"iam-service/constants"
 
 	"github.com/go-playground/validator/v10"
 )

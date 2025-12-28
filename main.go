@@ -3,10 +3,10 @@ package main
 import (
 	"github.com/robfig/cron/v3"
 
-	"movies-api-go/infrastructure/databases/maindb"
-	asyncqintegration "movies-api-go/infrastructure/integrations/asyncq"
-	"movies-api-go/interfaces/http"
-	authJobs "movies-api-go/modules/iam/auth/jobs"
+	"iam-service/infrastructure/databases/maindb"
+	asyncqintegration "iam-service/infrastructure/integrations/asyncq"
+	"iam-service/interfaces/http"
+	authJobs "iam-service/modules/iam/auth/jobs"
 )
 
 func main() {
@@ -15,7 +15,6 @@ func main() {
 	asyncqintegration.InitClient()
 
 	initScheduler()
-
 	http.StartListen()
 }
 
