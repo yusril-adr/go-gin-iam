@@ -141,5 +141,6 @@ func SignOut(refreshToken string) {
 }
 
 func ClearExpiredToken() {
-	authRepository.DeleteExpiredTokens(nil)
+	today := time.Now()
+	authRepository.DeleteTokenWithExpiredAt(today, nil)
 }
